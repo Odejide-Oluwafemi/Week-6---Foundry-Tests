@@ -17,12 +17,10 @@ contract MultiSigTest is Test {
     function setUp() public {
         MultiSigcript script = new MultiSigcript();
 
-        vm.broadcast();
         factoryContract = script.run();
     }
 
     function testItCreatesANewMultiSigWalletContract() public {
-        vm.broadcast();
         factoryContract.createNewMultiSigContract(signer1, signer2, signer3, APPROVAL_COUNT);
 
         vm.assertEq(factoryContract.getAllDeployedContractsLength(), 1);

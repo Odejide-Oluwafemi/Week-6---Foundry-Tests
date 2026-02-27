@@ -83,16 +83,7 @@ contract MultiSigWallet {
 
     // Modifiers
     modifier onlyValidSigner() {
-        bool valid;
-
-        for (uint256 i; i < signers.length; i++) {
-            if (msg.sender == signers[i]) {
-                valid = true;
-                break;
-            }
-        }
-
-        if (!valid) revert OnlySignersCanInitiateThisTransaction();
+        _onlyValidSigner();
         _;
     }
 
@@ -206,6 +197,20 @@ contract MultiSigWallet {
 
             actionHasBeenApprovedToRequester[signers[i]][requester][_action] = false;
         }
+    }
+
+    // Modifier Check Functions
+    function _onlyValidSigner() internal view {
+        bool valid;
+
+        for (uint256 i; i < signers.length; i++) {
+            if (msg.sender == signers[i]) {
+                valid = true;
+                break;
+            }
+        }
+
+        if (!valid) revert OnlySignersCanInitiateThisTransaction();
     }
 
     function _onlyWhenApproved(address signerToBeApproved) internal view {
